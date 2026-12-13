@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'HackGen Nerd';
+  src: url('./fonts/HackGenConsoleNF-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -5,12 +13,32 @@
 }
 
 :root {
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.6;
-  font-weight: 400;
+  --font-mono: 'HackGen Nerd', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
+  --bg-canvas: #09090b;
+  --bg-terminal: #0f0f12;
+  --bg-chrome: #131316;
+  --bg-hover: rgba(255, 255, 255, 0.05);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+
+  --text-primary: #ececef;
+  --text-secondary: #9898a3;
+  --text-muted: #5c5c66;
+
+  /* Default theme: minimal monochrome */
+  --accent: #f4f4f5;
+  --accent-secondary: #a1a1aa;
+  --status-ok: #4ade80;
+  --status-warn: #eab308;
+  --status-err: #f87171;
+
+  font-family: var(--font-mono);
+  line-height: 1.65;
+  font-weight: 400;
   color-scheme: dark;
-  color: rgba(255, 255, 255, 0.87);
+  color: var(--text-primary);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -18,52 +46,46 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+:root[data-theme='teal'] {
+  --accent: #5eead4;
+  --accent-secondary: #94a3b8;
+}
+
+:root[data-theme='amber'] {
+  --accent: #fcd34d;
+  --accent-secondary: #a8a29e;
+}
+
+html,
 body {
   margin: 0;
+  padding: 0;
   min-width: 320px;
-  min-height: 100vh;
-  background: #000000;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
 }
 
 #root {
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 a {
-  color: inherit;
+  color: var(--accent);
   text-decoration: none;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin: 0;
+a:hover {
+  text-decoration: underline;
 }
 
-p {
-  margin: 0;
-}
-
-ul,
-ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-button {
+button,
+input {
   font-family: inherit;
 }
 
-@font-face {
-  font-family: 'HackGen Nerd';
-  src: url('./fonts/HackGenConsoleNF-Regular.ttf');
+::selection {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
 }
