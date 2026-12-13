@@ -11,6 +11,16 @@ function Home() {
     const [isDeleting, setIsDeleting] = useState(false)
     const [showSubtitle, setShowSubtitle] = useState(false)
     const [prefixTyped, setPrefixTyped] = useState(false)
+    const measureRef = useRef<HTMLSpanElement>(null)
+    const containerRef = useRef<HTMLHeadingElement>(null)
+
+    const needsLineBreak = () => {
+        if (!measureRef.current || !containerRef.current) return false
+
+        measureRef.current.textContent = prefix + currentPhrase
+
+
+    }
 
     useEffect(() => {
         const currentPhrase = phrases[phraseIndex]

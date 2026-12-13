@@ -7,11 +7,19 @@
 }
 
 .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
     text-align: center;
 }
 
 .typing-text {
     font-family: 'HackGen Nerd', monospace;
+    max-width: 90vw;
+    min-height: 7rem;
+    word-wrap: break-word;
     font-size: 3rem;
     color: #ffffff;
     /* text-shadow: 0 0 10px rgba(0, 255, 136, 0.5),
